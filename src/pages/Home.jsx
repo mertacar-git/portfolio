@@ -1,15 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  ArrowRight, 
-  Github,
-  Linkedin,
-  Twitter,
-  Mail,
-  ChevronDown,
-  Eye
-} from 'lucide-react';
+import { ArrowRight, Eye } from 'lucide-react';
+import ProjectShowcase from '../components/ProjectShowcase';
 import { storageService } from '../services/storageService';
 import { personalInfo as defaultPersonalInfo } from '../data/personalInfo';
 import { analytics } from '../utils/dataManager';
@@ -64,13 +57,6 @@ const Home = () => {
     }
   };
 
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const getStats = () => {
     return {
       completedProjects: personalInfo.stats?.completedProjects || 15,
@@ -82,96 +68,9 @@ const Home = () => {
     };
   };
 
-  const getSocialIcon = (platform) => {
-    const icons = {
-      github: <Github className="w-5 h-5" />,
-      linkedin: <Linkedin className="w-5 h-5" />,
-      twitter: <Twitter className="w-5 h-5" />
-    };
-    return icons[platform] || null;
-  };
-
   return (
     <div className="min-h-screen bg-aggressive-black text-aggressive-white">
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center bg-aggressive-black">
-        <div className="container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <h1 className="text-4xl md:text-6xl font-bold text-aggressive-white mb-6">
-              {personalInfo?.name || 'Mert Acar'}
-            </h1>
-            <h2 className="text-xl md:text-2xl text-aggressive-white font-bold mb-6">
-              {personalInfo?.title || 'Full Stack Developer'}
-            </h2>
-            <p className="text-lg md:text-xl text-aggressive-gray mb-8 max-w-3xl mx-auto font-bold">
-              {personalInfo?.subtitle || 'Modern web teknolojileri ile kullanıcı dostu uygulamalar geliştiriyorum.'}
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
-          >
-            <Link
-              to="/portfolio"
-              className="btn-primary hover-aggressive inline-flex items-center space-x-2"
-            >
-              <span>Projelerimi Gör</span>
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-            <a href={`${process.env.PUBLIC_URL}/lab/index.html`} className="btn-secondary inline-flex items-center space-x-2">
-              <span>Havacılık & Uzay Laboratuvarı</span><ArrowRight className="w-5 h-5" />
-            </a>
-            <Link
-              to="/contact"
-              className="btn-secondary hover-aggressive inline-flex items-center space-x-2"
-            >
-              <Mail className="w-5 h-5" />
-              <span>İletişime Geç</span>
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex justify-center space-x-6"
-          >
-            {personalInfo.socialLinks && Object.entries(personalInfo.socialLinks).map(([platform, url]) => (
-              <a
-                key={platform}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-aggressive-white/10 backdrop-blur-sm rounded-lg hover:bg-aggressive-white hover:text-aggressive-black transition-all duration-200 hover-aggressive"
-                aria-label={`${platform} profilim`}
-              >
-                {getSocialIcon(platform)}
-              </a>
-            ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-12"
-          >
-            <button
-              onClick={() => scrollToSection('about')}
-              className="p-2 text-aggressive-white hover:text-aggressive-black hover:bg-aggressive-white rounded-lg transition-all duration-200 hover-aggressive"
-            >
-              <ChevronDown className="w-6 h-6 animate-ultra-aggressive-bounce" />
-            </button>
-          </motion.div>
-        </div>
-      </section>
+      <ProjectShowcase name={personalInfo?.name || 'Mert Açar'} />
 
       {/* About Section */}
       <section id="about" className="py-16 px-4 bg-aggressive-gray">
