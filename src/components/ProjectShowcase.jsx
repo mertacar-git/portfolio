@@ -5,6 +5,12 @@ import './ProjectShowcase.css';
 
 const projects = [
   {
+    name: 'TURNAROUND',
+    category: 'Airport operations',
+    description: 'Recover a disrupted departure wave with gate assignments, apron playback, and plan comparisons.',
+    href: process.env.PUBLIC_URL + '/turnaround/',
+  },
+  {
     name: 'FLW VECTOR',
     category: 'Flight operations',
     description: 'SITL missions, telemetry recordings, and reproducible flight experiments.',

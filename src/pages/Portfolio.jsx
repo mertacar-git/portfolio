@@ -12,6 +12,14 @@ const farshore = {
   technologies: ['Three.js', 'JavaScript'],
   liveUrl: 'https://mertacar-git.github.io/space-lab/farshore/grid.html',
 };
+const turnaround = {
+  id: 'turnaround-live',
+  title: 'TURNAROUND',
+  description: 'Run a fictional airport shift, recover from a gate closure, and compare the results on a synchronized apron and timeline.',
+  category: 'Airport operations',
+  technologies: ['JavaScript', 'Canvas', 'Web Workers'],
+  liveUrl: process.env.PUBLIC_URL + '/turnaround/',
+};
 const categoryNames = { all: 'All', mobile: 'Mobile', desktop: 'Desktop', space: 'Space', other: 'Other' };
 
 export default function Portfolio() {
@@ -27,8 +35,8 @@ export default function Portfolio() {
     if (Array.isArray(saved) && saved.length > 0) setProjects(saved);
   }, []);
 
-  const entries = [farshore, ...projects.filter(project => project &&
-    project.title?.toLowerCase() !== 'farshore' && !['web', 'Web Uygulaması'].includes(project.category))];
+  const entries = [turnaround, farshore, ...projects.filter(project => project &&
+    !['turnaround', 'farshore'].includes(project.title?.toLowerCase()) && !['web', 'Web Uygulaması'].includes(project.category))];
   const categories = ['all', ...new Set(entries.map(project => project.category).filter(Boolean))];
   const technologies = [...new Set(entries.flatMap(project => project.technologies || []))].sort();
   const term = query.trim().toLocaleLowerCase('tr');

@@ -65,3 +65,10 @@
   .project-showcase__layout, .project-showcase__projects { grid-template-columns: 1fr; }
   .project-showcase__feature { min-height: 280px; }
 }
+
+@media (min-width: 1000px) {
+  .project-showcase__projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  .project-showcase__projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TURNAROUND — Terminal Operations</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast"><a href="./" class="brand">TURN<span>AROUND</span></a><span>TERMINAL A / MORNING SHIFT</span><output id="clock">06:00</output></header>
+<main>
+<section class="intro"><div><h1>Terminal operations</h1><p>Resolve a gate closure and keep the morning departure wave moving.</p></div><button id="incident" class="primary">Jump to disruption</button></section>
+<div class="layout">
+<section class="apron panel" aria-labelledby="apron-title">
+<div class="section-head"><div><h2 id="apron-title">Apron</h2><p>Click an aircraft or choose a flight from the roster.</p></div><label>View <select id="view"><option value="baseline">Baseline</option><option value="draft">Draft</option><option value="suggested">Suggested</option><option value="active">Applied</option></select></label></div>
+<div id="map-wrap"><canvas id="map" aria-label="Terminal apron showing aircraft, gates and moving tugs" role="img"></canvas><span class="map-chip">NORTH APRON</span></div>
+<div class="legend"><span><i></i>At gate</span><span><i></i>Selected</span><span><i></i>Closed gate</span><span><i></i>Tug</span></div>
+<div class="transport"><button id="play" aria-label="Play shift">▶</button><input id="time" type="range" min="0" max="240" value="62" aria-label="Shift time"><span>10:00</span></div>
+<div class="performance"><button id="benchmark">Measure playback</button><output id="performance" aria-live="polite"></output></div>
+</section>
+<aside class="panel work" aria-labelledby="work-title">
+<div class="section-head"><div><h2 id="work-title">Flight desk</h2><p>Build a recovery plan.</p></div><span id="rev">REV 0</span></div>
+<div class="controls"><label>Flight <select id="flight"></select></label><label>Gate assignment <select id="gate"></select></label><label class="check"><input id="priority" type="checkbox"> Prioritize pending service</label></div>
+<div id="flight-detail"></div>
+<div class="actions"><button id="preview">Preview draft</button><button id="suggest">Find recovery</button><button id="apply" class="primary" disabled>Apply selected plan</button></div>
+<p id="status" role="status">Select a flight to inspect its turnaround.</p>
+</aside>
+</div>
+<section class="panel comparison" aria-labelledby="compare-title"><div class="section-head"><div><h2 id="compare-title">Plan comparison</h2><p>Same disruption, capacity and simulation clock.</p></div><div class="panel-buttons"><button id="reset">Reset shift</button><button id="import">Import replay</button><input id="file" type="file" accept=".json,application/json" hidden><button id="export">Export replay</button><button id="csv">Export CSV</button></div></div><div id="metrics"></div><div id="flight-deltas"></div></section>
+<div class="layout lower"><section class="panel" aria-labelledby="gantt-title"><div class="section-head"><div><h2 id="gantt-title">Gate timeline</h2><p>Stand occupancy from 06:00 to 10:00.</p></div></div><div id="gantt"></div></section>
+<section class="panel" aria-labelledby="log-title"><div class="section-head"><div><h2 id="log-title">Incident log</h2><p>Disruption and selected flight.</p></div></div><ol id="log"></ol></section></div>
+<footer>Illustrative terminal and procedures · Offline simulation</footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
