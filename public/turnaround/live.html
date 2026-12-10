@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TURNAROUND — Live Shift</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast"><a href="./" class="brand">TURN<span>AROUND</span></a><span>TERMINAL A / LIVE SHIFT</span><output id="revision">REV 0</output></header>
+<main>
+<section class="intro"><div><h1>Live shift</h1><p>Coordinate tug assignments across desks in the same browser profile.</p></div><a href="./">Flight simulator ↗</a></section>
+<div class="layout live-layout">
+<section class="panel" aria-labelledby="dispatch-title">
+<div class="section-head"><div><h2 id="dispatch-title">Dispatch board</h2><p>Time windows use the same 06:00–10:00 shift clock.</p></div><span id="shift-code"></span></div>
+<div id="reservation-board" class="live-board"></div>
+<div class="section-head"><div><h2>Shift activity</h2><p>Confirmed assignments and releases.</p></div></div>
+<ol id="shift-audit" class="live-audit"></ol>
+</section>
+<aside class="panel work" aria-labelledby="desk-title">
+<div class="section-head"><div><h2 id="desk-title">Operator desk</h2><p id="desk-name"></p></div></div>
+<div class="controls">
+<label>Team role <select id="role"><option value="ramp">Ramp operator</option><option value="gates">Gate desk</option><option value="supervisor">Shift supervisor</option></select></label>
+<form id="dispatch-form">
+<label>Flight <select name="flight" required></select></label>
+<label>Tug <select name="tug" required></select></label>
+<div class="time-pair"><label>Start <input type="time" name="start" min="06:00" max="09:59" value="07:45" required></label><label>End <input type="time" name="end" min="06:01" max="10:00" value="08:00" required></label></div>
+<button class="primary" id="assign" disabled>Assign tug</button>
+</form>
+<a id="second" class="open-desk" href="live.html" target="_blank" rel="noopener">Open second operator ↗</a>
+</div>
+<p id="live-status" role="status" aria-live="polite">Connecting to the shift…</p>
+</aside>
+</div>
+<footer>Demo roles · Shared within this browser · Scenario time is illustrative</footer>
+</main>
+<script type="module" src="live.mjs"></script>
+</body>
+</html>

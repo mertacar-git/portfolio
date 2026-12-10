@@ -5,3 +5,11 @@
 .metric-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 5px;margin-top:7px}.metric-row strong{color:var(--mint);font:700 14px var(--mono)}.metric-row meter{grid-column:1/-1;width:100%;height:7px;accent-color:var(--mint)}.task-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.task-list span{border:1px solid var(--line);border-radius:4px;padding:2px 4px;font:10px var(--mono)}
 .panel-buttons,#flight-deltas{display:flex;align-items:center;flex-wrap:wrap;gap:6px}#flight-deltas:not(:empty){border-top:1px solid var(--line);padding:10px 14px}#flight-deltas span{color:var(--muted);font-size:12px;margin-right:5px}#flight-deltas button{font:11px var(--mono)}#flight-deltas .better{color:var(--mint)}#flight-deltas .worse{color:var(--orange)}@media(max-width:480px){.comparison .section-head{align-items:start;flex-direction:column}}
 .performance{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:0 13px 10px}.performance output{color:var(--muted);font:11px var(--mono)}.lane .head{left:var(--playhead,0%)}
+
+.live-layout {align-items:start}.live-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 15px}
+.tug-card{background:#142530;border:1px solid var(--line);border-radius:6px;padding:12px;min-height:96px}.tug-card h3{margin:0;color:var(--mint);font:700 15px var(--mono)}.tug-card p,.booking span,.live-audit{color:var(--muted);font-size:12px}
+.booking{border-top:1px solid var(--line);margin-top:9px;padding-top:8px;display:grid;grid-template-columns:1fr auto;gap:3px}.booking span{grid-column:1}.booking button{grid-column:2;grid-row:1/3}
+.live-audit{margin:0;padding:0 15px 14px;list-style:none;max-height:280px;overflow:auto}.live-audit li{border-top:1px solid var(--line);padding:7px 0}
+#dispatch-form{display:grid;gap:8px}.time-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.time-pair input{min-width:0;background:#1b2c36;color:inherit;border:1px solid #435963;border-radius:5px;padding:6px}
+.open-desk,main>.intro>a{color:var(--mint);font-size:13px}#live-status{margin:0 15px 14px;padding:8px 10px;border-left:2px solid var(--mint);color:var(--muted);font-size:13px;background:#142530}#live-status.live-conflict{border-color:var(--orange);color:#ffd5bd}
+@media(max-width:460px){.live-board{grid-template-columns:1fr}}
