@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a121d">
+  <title>SectorFlow — Airspace Decision Lab</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><strong>SECTOR<span>FLOW</span></strong></div>
+    <span id="lab">Airspace decision lab</span>
+    <div class="top-right"><span class="synthetic" id="synthetic">Synthetic traffic</span><button id="language" type="button" aria-label="Dil / Language">TR</button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><h1 id="title">Weather disruption</h1><p id="subtitle">Compare how two traffic plans absorb the same storm.</p></div>
+      <button id="stress" class="primary" type="button">Run 30 weather scenarios</button>
+    </section>
+    <section class="toolbar" aria-label="Simulation controls">
+      <label><span id="severity-label">Capacity loss</span><input id="severity" type="range" min="0" max="100" value="55"><output id="severity-value">55%</output></label>
+      <label><span id="duration-label">Storm duration</span><input id="duration" type="range" min="10" max="95" value="40"><output id="duration-value">40 min</output></label>
+      <label id="elevation-control"><span id="elevation-label">Map tilt</span><input id="elevation" type="range" min="25" max="70" value="42"><output id="elevation-value">42°</output></label>
+      <div class="view-toggle" role="group" aria-label="Map perspective"><button id="view2d" aria-pressed="false">2D</button><button id="view3d" aria-pressed="true">3D</button></div>
+    </section>
+    <section class="maps">
+      <article class="card plan plan-a"><header><div><small id="label-a">PLAN A</small><h2 id="name-a">Ground hold</h2></div><select id="strategy-a" aria-label="Plan A strategy"></select></header><canvas id="map-a" aria-label="Plan A airspace map"></canvas><div class="metrics" id="metrics-a"></div></article>
+      <article class="card plan plan-b"><header><div><small id="label-b">PLAN B</small><h2 id="name-b">Hybrid</h2></div><div class="plan-controls"><button id="fork" aria-pressed="false">Branch here</button><select id="strategy-b" aria-label="Plan B strategy"></select></div></header><canvas id="map-b" aria-label="Plan B airspace map"></canvas><div class="metrics" id="metrics-b"></div></article>
+    </section>
+    <section class="transport card" aria-label="Playback">
+      <button id="play" type="button" class="play" aria-label="Play">▶</button>
+      <output id="clock">14:54</output>
+      <input id="time" aria-label="Simulation time" type="range" min="0" max="220" value="54" step="1">
+      <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option></select>
+    </section>
+    <div class="legend"><span><i class="light"></i><span id="legend-traffic">Aircraft</span></span><span><i class="warm"></i><span id="legend-queue">Queue</span></span><span><i class="storm"></i><span id="legend-storm">Weather restriction</span></span></div>
+    <section class="insights">
+      <article class="card detail"><header><div><h2 id="detail-title">Sector pressure</h2><p id="detail-subtitle">Five-minute demand and capacity</p></div><select id="sector" aria-label="Sector"></select></header><canvas id="chart" aria-label="Demand and capacity over time"></canvas><p id="trace"></p><div id="trace-flights"></div><p id="flight-detail" hidden></p></article>
+      <article class="card detail results"><header><div><h2 id="results-title">Weather sensitivity</h2><p id="results-subtitle">Same traffic, paired weather scenarios</p></div></header><div id="stress-results" aria-live="polite"></div></article>
+    </section>
+    <footer id="footer">Fictional sectors and flights · Simulation time starts at 14:00 UTC</footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

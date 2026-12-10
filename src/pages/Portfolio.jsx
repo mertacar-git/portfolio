@@ -20,6 +20,14 @@ const turnaround = {
   technologies: ['JavaScript', 'Canvas', 'Web Workers'],
   liveUrl: process.env.PUBLIC_URL + '/turnaround/',
 };
+const sectorflow = {
+  id: 'sectorflow-live',
+  title: 'SectorFlow',
+  description: 'Compare ground holds and reroutes across 30 weather scenarios with synchronized 3D airspace maps.',
+  category: 'Airspace simulation',
+  technologies: ['JavaScript', 'Canvas', 'Web Workers'],
+  liveUrl: process.env.PUBLIC_URL + '/sectorflow/',
+};
 const categoryNames = { all: 'All', mobile: 'Mobile', desktop: 'Desktop', space: 'Space', other: 'Other' };
 
 export default function Portfolio() {
@@ -35,8 +43,8 @@ export default function Portfolio() {
     if (Array.isArray(saved) && saved.length > 0) setProjects(saved);
   }, []);
 
-  const entries = [turnaround, farshore, ...projects.filter(project => project &&
-    !['turnaround', 'farshore'].includes(project.title?.toLowerCase()) && !['web', 'Web Uygulaması'].includes(project.category))];
+  const entries = [sectorflow, turnaround, farshore, ...projects.filter(project => project &&
+    !['sectorflow', 'turnaround', 'farshore'].includes(project.title?.toLowerCase()) && !['web', 'Web Uygulaması'].includes(project.category))];
   const categories = ['all', ...new Set(entries.map(project => project.category).filter(Boolean))];
   const technologies = [...new Set(entries.flatMap(project => project.technologies || []))].sort();
   const term = query.trim().toLocaleLowerCase('tr');

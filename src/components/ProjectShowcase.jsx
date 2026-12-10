@@ -5,6 +5,12 @@ import './ProjectShowcase.css';
 
 const projects = [
   {
+    name: 'SectorFlow',
+    category: 'Airspace simulation',
+    description: 'Compare traffic plans in 3D and see where weather restrictions create queues.',
+    href: process.env.PUBLIC_URL + '/sectorflow/',
+  },
+  {
     name: 'TURNAROUND',
     category: 'Airport operations',
     description: 'Recover a disrupted departure wave with gate assignments, apron playback, and plan comparisons.',
