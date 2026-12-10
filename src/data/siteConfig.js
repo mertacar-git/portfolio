@@ -58,7 +58,6 @@ export const siteConfig = {
   
   contact: {
     email: "mertacar011@gmail.com",
-    phone: "+90 553 751 8433",
     address: "İstanbul, Türkiye",
     socialMedia: {
       github: "https://github.com/mertacar-git",

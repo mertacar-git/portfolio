@@ -258,17 +258,6 @@ const AdminAchievements = () => {
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-                  <div className="flex items-center">
-                    <div className="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg">
-                      <Calendar className="w-6 h-6 text-yellow-600" />
-                    </div>
-                    <div className="ml-4">
-                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Deneyim (Yıl)</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{personalInfo.stats.yearsExperience}</p>
-                    </div>
-                  </div>
-                </div>
 
                 <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
                   <div className="flex items-center">
@@ -313,17 +302,6 @@ const AdminAchievements = () => {
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Deneyim (Yıl)
-                    </label>
-                    <input
-                      type="number"
-                      value={personalInfo.stats.yearsExperience}
-                      onChange={(e) => handleStatsChange('yearsExperience', e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-                    />
-                  </div>
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">

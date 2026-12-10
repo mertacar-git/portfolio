@@ -4,7 +4,6 @@ export const personalInfo = {
   title: "Software Developer · Aerospace Projects",
   subtitle: "Web uygulamaları, veri analizi ve havacılık/uzay simülasyonları geliştiriyorum.",
   email: "mertacar011@gmail.com",
-  phone: "+90 553 751 8433",
   location: "İstanbul, Türkiye",
   about: "Merhaba! Ben Mert Açar, tutkulu bir Full Stack Developer'ım. Web teknolojileri alanında sürekli kendimi geliştirmeye odaklanıyorum. React, Node.js, ve modern web teknolojileri ile kullanıcı dostu ve performanslı uygulamalar geliştiriyorum. Her projede en iyi kullanıcı deneyimini sunmak için çaba gösteriyorum ve yeni teknolojileri öğrenmeye her zaman açığım.",
   
@@ -41,29 +40,7 @@ export const personalInfo = {
     { name: "Docker", level: 50 }
   ],
   
-  education: [
-    {
-      degree: "Bilgisayar Mühendisliği",
-      school: "Üniversite",
-      year: "Devam Ediyor",
-      description: "Bilgisayar bilimleri ve yazılım geliştirme alanlarında eğitim"
-    }
-  ],
   
-  experience: [
-    {
-      title: "Software Developer · Aerospace Projects",
-      company: "Freelance",
-      period: "2023 - Günümüz",
-      description: "Web uygulamaları geliştirme, API tasarımı ve proje yönetimi"
-    },
-    {
-      title: "Frontend Developer",
-      company: "Serbest Çalışma",
-      period: "2022 - 2023",
-      description: "React tabanlı web uygulamaları geliştirme"
-    }
-  ],
 
   // Referanslar
   references: [],
@@ -94,7 +71,6 @@ export const personalInfo = {
   stats: {
     completedProjects: 15,
     webAppsBuilt: 10,
-    yearsExperience: 3,
     happyClients: 20
   },
 

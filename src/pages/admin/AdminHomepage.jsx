@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Home, ArrowLeft, Save, Eye, User, Mail, Phone, MapPin, Github, Linkedin, Twitter, Instagram } from 'lucide-react';
+import { Home, ArrowLeft, Save, Eye, User, Mail, MapPin, Github, Linkedin, Twitter, Instagram } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { dataManager } from '../../utils/dataManager';
 import { useToast } from '../../contexts/ToastContext';
@@ -267,18 +267,6 @@ const AdminHomepage = () => {
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Telefon
-                    </label>
-                    <input
-                      type="tel"
-                      value={personalInfo.phone}
-                      onChange={(e) => handleInputChange('phone', e.target.value)}
-                      disabled={!isEditing}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:bg-gray-700 dark:text-white disabled:bg-gray-100 dark:disabled:bg-gray-800"
-                    />
-                  </div>
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -378,18 +366,6 @@ const AdminHomepage = () => {
                       />
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Deneyim (Yıl)
-                      </label>
-                      <input
-                        type="number"
-                        value={personalInfo.stats.yearsExperience}
-                        onChange={(e) => handleStatsChange('yearsExperience', e.target.value)}
-                        disabled={!isEditing}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:bg-gray-700 dark:text-white disabled:bg-gray-100 dark:disabled:bg-gray-800"
-                      />
-                    </div>
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -457,10 +433,6 @@ const AdminHomepage = () => {
                         <span className="text-gray-600 dark:text-gray-400">{personalInfo.email}</span>
                       </div>
                       <div className="flex items-center space-x-3">
-                        <Phone className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                        <span className="text-gray-600 dark:text-gray-400">{personalInfo.phone}</span>
-                      </div>
-                      <div className="flex items-center space-x-3">
                         <MapPin className="w-5 h-5 text-gray-600 dark:text-gray-400" />
                         <span className="text-gray-600 dark:text-gray-400">{personalInfo.location}</span>
                       </div>
@@ -516,14 +488,6 @@ const AdminHomepage = () => {
                         </div>
                         <div className="text-sm text-gray-600 dark:text-gray-400">
                           Web Uygulaması
-                        </div>
-                      </div>
-                      <div className="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                        <div className="text-2xl font-bold text-primary-600 dark:text-primary-400">
-                          {personalInfo.stats.yearsExperience}
-                        </div>
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
-                          Yıl Deneyim
                         </div>
                       </div>
                       <div className="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
