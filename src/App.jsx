@@ -4,7 +4,6 @@ import { HashRouter as Router } from 'react-router-dom';
 // Components
 import Header from './components/Header';
 import Footer from './components/Footer';
-import ScrollProgress from './components/ScrollProgress';
 import ErrorBoundary from './components/ErrorBoundary';
 import RouteRenderer from './components/RouteRenderer';
 import ThemeProvider from './contexts/ThemeContext';
@@ -33,13 +32,13 @@ function App() {
       <ThemeProvider>
         <ToastProvider>
           <Router>
-            <div className="min-h-screen bg-aggressive-black text-aggressive-white">
+            <div className="site-shell">
               <Header />
-              <main className="pt-16">
+              <main id="site-content">
                 <RouteRenderer />
               </main>
               <Footer />
-              <ScrollProgress />
+
             </div>
           </Router>
         </ToastProvider>
