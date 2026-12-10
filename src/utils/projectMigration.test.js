@@ -7,5 +7,10 @@ test('preserves a custom project while replacing outdated samples', () => {
   expect(projects.some(p=>p.githubUrl.endsWith('/task-manager'))).toBe(false);
 });
 test('handles malformed saved project data', () => {
-  expect(mergeProjects('invalid')).toHaveLength(8);
+  expect(mergeProjects('invalid')).toHaveLength(7);
+});
+
+test('drops the legacy website listing from the public project collection', () => {
+  const legacy = { id: 1, githubUrl: 'https://github.com/mertacar-git/portfolio' };
+  expect(mergeProjects([legacy])).not.toContainEqual(legacy);
 });

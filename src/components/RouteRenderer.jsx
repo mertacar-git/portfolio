@@ -29,16 +29,16 @@ const NotFound = () => {
       <div className="text-center">
         <h1 className="text-6xl font-bold text-aggressive-white mb-4">404</h1>
         <p className="text-xl text-aggressive-white mb-8 font-bold">
-          Sayfa bulunamadı
+          Page not found
         </p>
         <p className="text-aggressive-gray mb-8 font-bold">
-          Aradığınız sayfa mevcut değil veya taşınmış olabilir.
+          The page may have moved.
         </p>
         <a 
           href="/" 
           className="inline-flex items-center px-6 py-3 bg-aggressive-white text-aggressive-black font-bold rounded-lg hover:bg-aggressive-gray-light transition-all duration-200 hover-aggressive shadow-aggressive"
         >
-          Ana Sayfaya Dön
+          Back to home
         </a>
       </div>
     </div>

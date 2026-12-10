@@ -14,15 +14,15 @@ export default function Contact() {
   return (
     <section className="site-section site-contact" aria-labelledby="contact-title">
       <div className="site-page-heading">
-        <h1 id="contact-title">İletişim</h1>
-        <p>Yazılım projeleri ve iş birliği hakkında e-posta veya GitHub üzerinden ulaşabilirsin.</p>
+        <h1 id="contact-title">Contact</h1>
+        <p>For project questions and collaboration, reach me by email or on GitHub.</p>
       </div>
       <div className="site-contact__links">
         <a href={'mailto:' + (profile.email || personalInfo.email)}>
-          <Mail size={22} aria-hidden="true" /><strong>E-posta yaz</strong><ArrowUpRight size={18} aria-hidden="true" />
+          <Mail size={22} aria-hidden="true" /><strong>Send an email</strong><ArrowUpRight size={18} aria-hidden="true" />
         </a>
         <a href="https://github.com/mertacar-git">
-          <Github size={22} aria-hidden="true" /><strong>GitHub profili</strong><ArrowUpRight size={18} aria-hidden="true" />
+          <Github size={22} aria-hidden="true" /><strong>GitHub profile</strong><ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
     </section>

@@ -81,3 +81,33 @@
   .site-masthead nav { order: 3; width: 100%; gap: 8px 14px; }
   .site-evidence, .site-project-filters { grid-template-columns: 1fr; }
 }
+.site-journal-heading { max-width: 720px; }
+.site-journal-controls {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+  gap: 14px; margin-bottom: 22px;
+}
+.site-journal-controls [role="group"] { display: flex; flex-wrap: wrap; gap: 8px; }
+.site-journal-controls button, .site-journal-controls input {
+  border: 1px solid var(--site-line); background: var(--site-panel); color: var(--site-text);
+  border-radius: 6px; padding: 8px 12px;
+}
+.site-journal-controls button[aria-pressed="true"] { color: #10221f; background: var(--site-accent); border-color: var(--site-accent); }
+.site-journal-controls label { display: grid; gap: 4px; color: var(--site-muted); font-size: .85rem; }
+.site-journal-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 14px; }
+.site-journal-card { background: var(--site-panel); border: 1px solid var(--site-line); border-radius: 8px; }
+.site-journal-card > a { min-height: 220px; display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+.site-journal-card h2, .site-article section h2 { font-size: 1.25rem; line-height: 1.22; font-weight: 690; }
+.site-journal-card p:not(.site-journal-meta), .site-article section p { color: var(--site-muted); }
+.site-journal-card svg { margin-top: auto; align-self: flex-end; color: var(--site-accent); }
+.site-journal-card:hover { border-color: var(--site-accent); }
+.site-journal-meta { display: flex; gap: 10px; color: var(--site-accent) !important; font: 600 .8rem/1.5 ui-monospace,monospace; }
+.site-journal-meta span { color: var(--site-muted); font-weight: 400; }
+.site-article { max-width: 740px; }
+.site-article .site-page-heading h1 { font-size: clamp(2.3rem,5vw,4.4rem); margin-top: 10px; }
+.site-article__back, .site-about__links a { display: inline-flex; align-items: center; gap: 8px; color: var(--site-accent); }
+.site-article__back { margin-bottom: 20px; }
+.site-article section { margin-top: 25px; }
+.site-article section p { margin-top: 8px; line-height: 1.75; font-size: 1.04rem; }
+.site-article__sources { border-top: 1px solid var(--site-line); padding-top: 15px; }
+.site-article__sources a { color: var(--site-accent); text-decoration: underline; }
+.site-about__links { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px; }

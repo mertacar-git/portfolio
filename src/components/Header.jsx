@@ -3,11 +3,11 @@ import { NavLink } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
 const routes = [
-  ['/', 'Ana sayfa'],
-  ['/portfolio', 'Projeler'],
-  ['/about', 'Hakkımda'],
+  ['/', 'Home'],
+  ['/portfolio', 'Projects'],
+  ['/about', 'About'],
   ['/blog', 'Blog'],
-  ['/contact', 'İletişim'],
+  ['/contact', 'Contact'],
 ];
 
 export default function Header() {
@@ -17,7 +17,7 @@ export default function Header() {
         <NavLink to="/" className="site-wordmark">
           <span aria-hidden="true">MA</span>Mert Açar
         </NavLink>
-        <nav aria-label="Ana gezinme">
+        <nav aria-label="Main navigation">
           {routes.map(([href, label]) => (
             <NavLink key={href} to={href} end={href === '/'}>{label}</NavLink>
           ))}

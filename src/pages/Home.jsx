@@ -17,13 +17,13 @@ export default function Home() {
       <ProjectShowcase name={profile.name || personalInfo.name} />
       <section className="site-section site-evidence" aria-labelledby="evidence-heading">
         <div>
-          <h2 id="evidence-heading">Sonuçları yeniden üret.</h2>
-          <p>Demo, yöntem ve doğrulama kayıtlarına aynı yerden ulaş.</p>
+          <h2 id="evidence-heading">Explore the evidence.</h2>
+          <p>Open the experiments, methods, and verification records.</p>
         </div>
         <div className="site-evidence__links">
-          <a href="https://github.com/mertacar-git/mission-control/blob/main/docs/CASE_STUDY.md">FLW VECTOR mühendislik vaka çalışması <ArrowUpRight size={17} aria-hidden="true" /></a>
-          <a href="https://mertacar-git.github.io/space-lab/farshore/grid-results.csv">FARSHORE · Altı güç ağı deneyi <ArrowUpRight size={17} aria-hidden="true" /></a>
-          <a href={process.env.PUBLIC_URL + '/lab/index.html'}>Etkileşimli havacılık laboratuvarı <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a href="https://github.com/mertacar-git/mission-control/blob/main/docs/CASE_STUDY.md">FLW VECTOR engineering case study <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a href="https://mertacar-git.github.io/space-lab/farshore/grid-results.csv">FARSHORE · Six power network runs <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a href={process.env.PUBLIC_URL + '/lab/index.html'}>Interactive aerospace lab <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
       </section>
     </>
