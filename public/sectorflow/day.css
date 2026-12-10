@@ -1,0 +1,38 @@
+.day-home,.back,.day-link{color:var(--cyan);text-decoration:none}
+.day-home{color:var(--text)}
+.back{display:inline-block;margin-bottom:9px;font-size:13px}
+.day-home:hover,.back:hover,.day-link:hover{text-decoration:underline}
+.day-layout{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(260px,1fr);gap:12px}
+.day-map canvas{height:clamp(280px,34vw,460px);border-block:1px solid var(--line);cursor:crosshair}
+.day-map header p,.day-control header p,.day-detail header p{font-size:12px}
+.day-legend{padding:8px 12px;row-gap:4px;column-gap:12px}
+.day-legend .forecast-key{border:1px dashed #f1bdff;background:transparent}
+.day-transport{margin-top:0;border-top:1px solid var(--line)}
+.tilt{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.tilt input{width:65px}
+.control-content{display:grid;gap:12px;padding:0 14px 14px}
+.bulletins{display:grid;gap:6px}
+.bulletins button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;font-size:13px}
+.bulletins button[aria-pressed=true]{border-color:var(--violet);color:#e5d6ff;background:#282640}
+.bulletins button span:last-child{color:var(--muted);font-size:11px}
+.objective{display:flex;justify-content:space-between;gap:6px;align-items:center;color:var(--muted);font-size:12px}
+#decision-status{min-height:43px;font-size:12px}
+.sector-detail{padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.sector-detail strong{display:block;color:var(--text);font-size:15px}
+.detail-layout{margin-top:12px;grid-template-columns:1fr 1.1fr}
+.day-detail #day-metrics,.day-detail #rotation{overflow-x:auto}
+.day table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.day th,.day td{padding:7px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+.day th:first-child,.day td:first-child{text-align:left;padding-left:14px}
+.day th{color:var(--muted);font-weight:600}
+.delta-low{color:var(--cyan)}
+.delta-high{color:var(--gold)}
+#flight-paths{display:grid;gap:4px;padding:0 14px 8px;font:11px/1.5 ui-monospace,monospace;color:var(--muted)}
+#rotation tr[aria-current=true]{background:#352e4c}
+#rotation button{font-size:11px;padding:2px 5px}
+@media(max-width:760px){
+  .day-layout,.detail-layout{grid-template-columns:1fr}
+  .day .intro{margin-bottom:15px}
+  .day-map canvas{height:270px}
+  .day .tilt{display:none}
+}

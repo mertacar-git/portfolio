@@ -7,8 +7,8 @@ const projects = [
   {
     name: 'SectorFlow',
     category: 'Airspace simulation',
-    description: 'Compare traffic plans in 3D and see where weather restrictions create queues.',
-    href: process.env.PUBLIC_URL + '/sectorflow/',
+    description: 'Replay a busy airspace day, optimize traffic plans, and trace delays across linked flights.',
+    href: process.env.PUBLIC_URL + '/sectorflow/day.html',
   },
   {
     name: 'TURNAROUND',

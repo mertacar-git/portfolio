@@ -23,10 +23,10 @@ const turnaround = {
 const sectorflow = {
   id: 'sectorflow-live',
   title: 'SectorFlow',
-  description: 'Compare ground holds and reroutes across 30 weather scenarios with synchronized 3D airspace maps.',
+  description: 'Replan 216 linked flights as a storm moves, then compare network queues and aircraft rotations in 3D.',
   category: 'Airspace simulation',
   technologies: ['JavaScript', 'Canvas', 'Web Workers'],
-  liveUrl: process.env.PUBLIC_URL + '/sectorflow/',
+  liveUrl: process.env.PUBLIC_URL + '/sectorflow/day.html',
 };
 const categoryNames = { all: 'All', mobile: 'Mobile', desktop: 'Desktop', space: 'Space', other: 'Other' };
 

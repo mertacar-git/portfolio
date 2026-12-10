@@ -15,8 +15,8 @@ export function airspace(canvas, color, onPick) {
     canvas.height = Math.max(1, Math.round(height * ratio));
     if (previous) draw(...previous);
   }
-  function draw(report, time, weather, selected, depth, elevation) {
-    previous = [report, time, weather, selected, depth, elevation];
+  function draw(report, time, weather, selected, depth, elevation, comparison) {
+    previous = [report, time, weather, selected, depth, elevation, comparison];
     const scale = Math.min((width - 30) / (depth ? 5.7 : 5.35), (height - 44) / (depth ? 2.94 : 2.5));
     if (scale <= 0) return;
     const tilt = elevation * Math.PI / 180;
@@ -54,10 +54,13 @@ export function airspace(canvas, color, onPick) {
     for (const s of sectors) {
       const { col: x, row: y, id } = s;
       const queue = report.series[id][bucket]?.queue ?? 0;
-      const storm = restricted && affected.has(id);
-      const z = depth ? (storm ? .45 + weather.severity / 230 : .06 + Math.min(queue, 20) * .027) : 0;
+      const difference = comparison ? queue - (comparison.reference.series[id][bucket]?.queue ?? 0) : 0;
+      const loss = comparison?.loss ? comparison.loss(id) : restricted && affected.has(id) ? weather.severity : 0;
+      const storm = loss > 0;
+      const forecast = comparison?.forecast?.(id) > 0;
+      const z = depth ? (storm ? .45 + loss / 230 : .06 + Math.min(queue, 20) * .027) : 0;
       const outline = id === selected ? '#f0f6fc' : queue ? '#d79558' : storm ? '#bc76aa' : '#345468';
-      const fill = queue ? '#68503b' : storm ? '#502e55' : '#152e40';
+      const fill = difference < 0 ? '#1b5256' : difference > 0 || queue ? '#68503b' : storm ? '#502e55' : '#152e40';
       const xl = x + .044, xr = x + .956, yt = y + .052, yb = y + .948;
       if (depth) {
         polygon([[xl, yb, 0], [xr, yb, 0], [xr, yb, z], [xl, yb, z]], storm ? '#341e41' : queue ? '#3b302a' : '#102333', '#334b60');
@@ -65,6 +68,11 @@ export function airspace(canvas, color, onPick) {
       }
       const corners = [[xl, yt, z], [xr, yt, z], [xr, yb, z], [xl, yb, z]];
       polygon(corners, fill, outline, id === selected ? 1.6 : 1);
+      if (forecast) {
+        ctx.setLineDash([4,3]);
+        polygon([[xl+.06,yt+.06,z],[xr-.06,yt+.06,z],[xr-.06,yb-.06,z],[xl+.06,yb-.06,z]],null,'#f1bdff',1.6);
+        ctx.setLineDash([]);
+      }
       if (storm) {
         for (let i = 1; i < 5; i++) {
           const d = i * .15;
@@ -76,7 +84,7 @@ export function airspace(canvas, color, onPick) {
       ctx.textAlign = 'center';
       ctx.fillStyle = queue ? '#ffe0ad' : '#c2d6e5';
       ctx.font = '600 11px ui-monospace, monospace';
-      ctx.fillText(queue ? id + ' · ' + queue : id, px, py);
+      ctx.fillText(difference ? id + ' · ' + (difference > 0 ? '+' : '') + difference : queue ? id + ' · ' + queue : id, px, py);
       hits.push({ id, shape: corners.map(point => project(...point)) });
     }
     const aircraft = [];
@@ -105,6 +113,17 @@ export function airspace(canvas, color, onPick) {
       ctx.lineTo(x - 2 * c, y - 2 * s);
       ctx.lineTo(x - 4 * c - 2.7 * s, y - 4 * s + 2.7 * c);
       ctx.fill();
+    }
+    if (comparison?.flight) {
+      const flight = report.flights.find(item => item.id === comparison.flight);
+      const reference = comparison.reference.flights.find(item => item.id === comparison.flight);
+      for (const [item, stroke, dashed] of [[reference,'#6ae3ed',true],[flight,'#bd9cfe',false]]) {
+        ctx.setLineDash(dashed ? [5,4] : []);
+        for (let i = 1; i < item.route.length; i++) {
+          line([...locationOf(lookup.get(item.route[i-1])),1.32],[...locationOf(lookup.get(item.route[i])),1.32],stroke);
+        }
+      }
+      ctx.setLineDash([]);
     }
     ctx.textAlign = 'left';
     ctx.fillStyle = '#849fb4';

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a121d">
+  <title>SectorFlow — Busy Day Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./day.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand day-home" href="./"><span class="brand-mark" aria-hidden="true">◈</span><strong>SECTOR<span>FLOW</span></strong></a>
+    <span data-label="lab">Airspace decision lab</span>
+    <div class="top-right"><span class="synthetic" data-label="fictional">Synthetic traffic</span><button id="language" aria-label="Dil / Language">TR</button></div>
+  </header>
+  <main class="day">
+    <section class="intro">
+      <div><a href="./" class="back" data-label="back">← Weather sandbox</a><h1 data-label="title">Busy day replay</h1><p data-label="sub">A storm crosses the network. Compare the original plan with a decision made after the forecast changes.</p></div>
+    </section>
+    <section class="day-layout">
+      <article class="card day-map">
+        <header><div><h2 data-label="map">Airspace plan difference</h2><p id="map-summary"></p></div><div class="view-toggle" role="group" aria-label="Airspace view"><button id="baseline" aria-pressed="false">A</button><button id="optimized" aria-pressed="false">B</button><button id="difference" aria-pressed="true">B − A</button></div></header>
+        <canvas id="day-map" aria-label="Three dimensional airspace plan comparison"></canvas>
+        <div class="legend day-legend"><span><i class="warm"></i><span data-label="increase">Queue increased</span></span><span><i></i><span data-label="decrease">Queue decreased</span></span><span><i class="storm"></i><span data-label="observed">Observed restriction</span></span><span><i class="forecast-key"></i><span data-label="forecast">Published forecast</span></span></div>
+        <div class="transport day-transport" aria-label="Playback"><button id="play" class="play" aria-label="Play">▶</button><output id="clock">14:55</output><input id="time" aria-label="Replay time" type="range" min="0" max="345" step="1" value="55"><label class="tilt"><span data-label="tilt">Tilt</span><input id="tilt" aria-label="Map tilt" type="range" min="25" max="68" value="42"></label></div>
+      </article>
+      <aside class="card day-control">
+        <header><div><h2 data-label="decision">Decision desk</h2><p data-label="decision-sub">Choose the forecast available at plan release.</p></div></header>
+        <div class="control-content">
+          <div id="bulletins" class="bulletins"></div>
+          <label class="objective"><span data-label="objective">Extra flight time penalty</span><select id="weight"><option value="0">0×</option><option value="1" selected>1×</option><option value="4">4×</option></select></label>
+          <button id="optimize" class="primary" data-label="optimize">Optimize Plan B</button>
+          <p id="decision-status" role="status" aria-live="polite"></p>
+          <div id="sector-detail" class="sector-detail"></div>
+        </div>
+      </aside>
+    </section>
+    <section class="day-layout detail-layout">
+      <article class="card day-detail"><header><div><h2 data-label="results">Full-day results</h2><p data-label="results-sub">216 flights · 54 aircraft · 10 sectors</p></div></header><div id="day-metrics"></div></article>
+      <article class="card day-detail"><header><div><h2 data-label="rotation">Aircraft rotation</h2><p data-label="rotation-sub">Each aircraft flies four linked legs.</p></div><select id="flight" aria-label="Flight"></select></header><div id="flight-paths"></div><div id="rotation"></div></article>
+    </section>
+    <footer data-label="footer">Fictional network · UTC · Capacity model uses five-minute entry windows</footer>
+  </main>
+  <script type="module" src="./day.mjs"></script>
+</body>
+</html>

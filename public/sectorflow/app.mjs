@@ -46,6 +46,7 @@ function translate() {
   document.documentElement.lang = language;
   for (const [id, value] of Object.entries(words)) if ($(id)) $(id).textContent = value;
   $('language').textContent = language === 'en' ? 'TR' : 'EN';
+  document.querySelector('.day-link').textContent = language === 'en' ? 'Busy day lab ↗' : 'Yoğun gün laboratuvarı ↗';
   $('elevation-label').textContent = language === 'en' ? 'Map tilt' : 'Harita eğimi';
   for (const select of plans.map(key => $('strategy-' + key))) {
     for (const option of select.options) option.textContent = words[option.value];

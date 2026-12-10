@@ -20,6 +20,9 @@ h1{font-size:clamp(29px,4vw,46px);line-height:1.05;letter-spacing:-.055em}
 h2{font-size:18px;letter-spacing:-.025em}
 p{color:var(--muted)}
 .intro p{margin-top:8px}
+.intro-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.day-link{color:var(--cyan);text-decoration:none;font-weight:600}
+.day-link:hover{text-decoration:underline}
 .primary{background:var(--cyan);color:#081821;border-color:transparent;font-weight:700;padding:10px 14px}
 .toolbar,.transport,.legend{display:flex;align-items:center;gap:16px}
 .toolbar{padding:10px 0 14px;flex-wrap:wrap}
