@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { storageService } from '../services/storageService';
 import { projects as defaultProjects } from '../data/projects';
@@ -29,6 +30,15 @@ const sectorflow = {
   liveUrl: process.env.PUBLIC_URL + '/sectorflow/history.html',
 };
 const categoryNames = { all: 'All', mobile: 'Mobile', desktop: 'Desktop', space: 'Space', other: 'Other' };
+const releaseReplay = {
+  id: 'release-replay',
+  title: 'Release Replay',
+  description: 'Catch changes in documented CLI behavior before shipping an npm release.',
+  category: 'Developer tools',
+  technologies: ['Node.js', 'GitHub Actions'],
+  githubUrl: 'https://github.com/mertacar-git/release-replay',
+  article: '/blog/release-replay-case-study',
+};
 
 export default function Portfolio() {
   const [projects, setProjects] = useState(defaultProjects);
@@ -43,8 +53,8 @@ export default function Portfolio() {
     if (Array.isArray(saved) && saved.length > 0) setProjects(saved);
   }, []);
 
-  const entries = [sectorflow, turnaround, farshore, ...projects.filter(project => project &&
-    !['sectorflow', 'turnaround', 'farshore'].includes(project.title?.toLowerCase()) && !['web', 'Web Uygulaması'].includes(project.category))];
+  const entries = [releaseReplay, sectorflow, turnaround, farshore, ...projects.filter(project => project &&
+    !['release replay', 'sectorflow', 'turnaround', 'farshore'].includes(project.title?.toLowerCase()) && !['web', 'Web Uygulaması'].includes(project.category))];
   const categories = ['all', ...new Set(entries.map(project => project.category).filter(Boolean))];
   const technologies = [...new Set(entries.flatMap(project => project.technologies || []))].sort();
   const term = query.trim().toLocaleLowerCase('tr');
@@ -82,6 +92,7 @@ export default function Portfolio() {
             <div className="site-project-card__links">
               {project.liveUrl && <a href={project.liveUrl}>Demo <ArrowUpRight size={16} aria-hidden="true" /></a>}
               {project.githubUrl && <a href={project.githubUrl}>Source code <Github size={16} aria-hidden="true" /></a>}
+              {project.id === releaseReplay.id && <Link to={releaseReplay.article}>Case study <ArrowUpRight size={16} aria-hidden="true" /></Link>}
             </div>
           </article>
         ))}
