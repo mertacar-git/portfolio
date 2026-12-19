@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a121d">
+  <title>SectorFlow — NYC Historical Replay</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./day.css">
+  <link rel="stylesheet" href="./history.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand day-home" href="./"><span class="brand-mark" aria-hidden="true">◈</span><strong>SECTOR<span>FLOW</span></strong></a>
+    <span data-copy="lab">Historical decision lab</span>
+    <div class="top-right"><span class="synthetic">NYC · 2013-07-10</span><button id="language" aria-label="Dil / Language">TR</button></div>
+  </header>
+  <main class="day history">
+    <section class="intro">
+      <div><a class="back" href="./day.html" data-copy="back">← Busy day lab</a><h1 data-copy="title">New York departure replay</h1><p data-copy="intro">Replay the July 10, 2013 departure records and airport weather at Newark, JFK and LaGuardia.</p></div>
+    </section>
+    <div class="history-stats" id="coverage" aria-live="polite"></div>
+    <section class="day-layout">
+      <article class="card day-map">
+        <header><div><h2 data-copy="network">Airport network</h2><p data-copy="map-sub">Airport locations and the selected 15-minute window</p></div><select id="airport" aria-label="Airport"></select></header>
+        <canvas id="history-map" aria-label="Geographic airport positions with archived departures"></canvas>
+        <div class="legend day-legend"><span><i></i><span data-copy="recorded">Recorded departures</span></span><span><i class="warm"></i><span data-copy="restriction">Restricted weather proxy</span></span></div>
+        <div class="transport day-transport"><button id="play" class="play" aria-label="Play">▶</button><output id="clock">13:15</output><input id="history-time" aria-label="Replay time in New York" type="range" min="0" max="1530" value="795" step="1"><span class="zone">EDT</span></div>
+      </article>
+      <aside class="card day-control history-control">
+        <header><div><h2 data-copy="weather">Airport weather observations</h2><p data-copy="weather-sub">Latest archived METAR at or before the replay time</p></div></header>
+        <div id="weather" class="weather-list"></div>
+      </aside>
+    </section>
+    <section class="day-layout detail-layout">
+      <article class="card day-detail">
+        <header><div><h2 data-copy="throughput">Scheduled vs. recorded</h2><p data-copy="throughput-sub">Departure records per 15 minutes at the selected airport</p></div></header>
+        <canvas id="history-chart" aria-label="Scheduled and recorded departure chart"></canvas>
+        <div class="legend history-chart-key"><span><i class="schedule-key"></i><span data-copy="scheduled">Scheduled</span></span><span><i></i><span data-copy="recorded">Recorded departures</span></span></div>
+        <p id="window-detail"></p>
+        <div id="window-flights"></div>
+      </article>
+      <article class="card day-detail history-compare">
+        <header><div><h2 data-copy="plans">Modeled slot policies</h2><p data-copy="plans-sub">Same 883 flights and weather observations for both plans</p></div></header>
+        <div id="plan-table"></div>
+        <p class="comparison-note" data-copy="note">Plan A uses fixed airport allocations. Plan B shares unused slots across the three airports within the same regional limit. Counts are illustrative, and the observed day is shown separately.</p>
+        <p class="comparison-note" data-copy="limits">The model uses observed weather as a capacity proxy. The archive contains departure times and airport reports, with no actual slot rates, aircraft tracks, or historical forecasts.</p>
+      </article>
+    </section>
+    <footer class="history-sources"><span data-copy="sources">Data sources</span><a href="https://nycflights13.tidyverse.org/reference/flights.html">BTS / nycflights13</a><a href="https://mesonet.agron.iastate.edu/request/download.phtml">Iowa Environmental Mesonet</a><a href="./history-2013-07-10.json" download data-copy="data">Download case data</a></footer>
+  </main>
+  <script type="module" src="./history.mjs"></script>
+</body>
+</html>

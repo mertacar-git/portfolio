@@ -1,0 +1,22 @@
+.history-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.history-stats div{padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:#101c29}
+.history-stats strong{display:block;font:700 22px ui-monospace,monospace;color:var(--cyan)}
+.history-stats span,.zone{color:var(--muted);font-size:11px}
+.history .day-map canvas{height:clamp(248px,29vw,400px)}
+.weather-list{display:grid;gap:8px;padding:0 12px 12px}
+.weather-card{border:1px solid var(--line);border-radius:7px;padding:8px;background:#111f2e;min-width:0}
+.weather-card strong{color:var(--text)}
+.weather-card time{color:var(--muted);margin-left:8px;font-size:11px}
+.weather-card p{font-size:12px}
+.weather-card code{display:block;color:#b2c2d1;font-size:10px;overflow-wrap:anywhere}
+.weather-card[data-state=restricted]{border-color:#956e47}
+#history-chart{height:160px}
+.history-chart-key{padding:4px 14px;min-height:24px}
+.legend .schedule-key{background:#687e99}
+#window-detail,.comparison-note{font-size:12px;padding:6px 14px}
+#window-flights{overflow-x:auto}
+#window-flights table,#plan-table table{font-size:12px}
+.comparison-note:last-child{padding-bottom:14px}
+.history-sources{display:flex;gap:10px 14px;flex-wrap:wrap}
+.history-sources a{color:var(--cyan)}
+@media(max-width:760px){.history .day-map canvas{height:245px}.history-stats span{display:block}}

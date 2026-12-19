@@ -23,10 +23,10 @@ const turnaround = {
 const sectorflow = {
   id: 'sectorflow-live',
   title: 'SectorFlow',
-  description: 'Replan 216 linked flights as a storm moves, then compare network queues and aircraft rotations in 3D.',
+  description: 'Replay New York flight records and archived METARs alongside a comparison of airport departure-slot policies.',
   category: 'Airspace simulation',
   technologies: ['JavaScript', 'Canvas', 'Web Workers'],
-  liveUrl: process.env.PUBLIC_URL + '/sectorflow/day.html',
+  liveUrl: process.env.PUBLIC_URL + '/sectorflow/history.html',
 };
 const categoryNames = { all: 'All', mobile: 'Mobile', desktop: 'Desktop', space: 'Space', other: 'Other' };
 

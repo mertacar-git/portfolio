@@ -141,6 +141,7 @@ function translate() {
   words = locales[language];
   document.documentElement.lang = language;
   $('language').textContent = language === 'en' ? 'TR' : 'EN';
+  document.querySelector('.intro .day-link').textContent = language === 'en' ? 'NYC historical replay ↗' : 'NYC arşiv tekrarı ↗';
   document.querySelectorAll('[data-label]').forEach(element => { element.textContent = words[element.dataset.label]; });
   syncButtons();
   status();

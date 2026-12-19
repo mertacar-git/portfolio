@@ -7,8 +7,8 @@ const projects = [
   {
     name: 'SectorFlow',
     category: 'Airspace simulation',
-    description: 'Replay a busy airspace day, optimize traffic plans, and trace delays across linked flights.',
-    href: process.env.PUBLIC_URL + '/sectorflow/day.html',
+    description: 'Replay archived New York departures and weather, then compare two airport slot policies.',
+    href: process.env.PUBLIC_URL + '/sectorflow/history.html',
   },
   {
     name: 'TURNAROUND',
